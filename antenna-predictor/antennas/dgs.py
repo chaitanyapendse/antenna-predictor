@@ -29,6 +29,7 @@ FREQ = RAW[:, 2]
 MIN_F = float(FREQ.min())
 MAX_F = float(FREQ.max())
 BASE_SCALES = np.array([80, 100, 100, 120])
+DIM_LABELS = ["Patch Length (X)", "Patch Width (Y)", "Ground Length (X)", "Ground Width (Y)"]
 
 
 def _features(f):
@@ -106,7 +107,7 @@ def predict(f):
         out = MODEL(x).numpy() * (Y_MAX - Y_MIN) + Y_MIN
     slotx = max(0.1, float(out[0, 0]))
     sloty = _slot_y(f)
-    params = [{"label": f"Scaled Dim {i + 1}", "value": round(float(v), 4)} for i, v in enumerate(vec)]
+    params = [{"label": DIM_LABELS[i], "value": round(float(v), 4)} for i, v in enumerate(vec)]
     params.append({"label": "SlotX", "value": round(slotx, 4)})
     params.append({"label": "SlotY", "value": round(sloty, 4)})
     return {
